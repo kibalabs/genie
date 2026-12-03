@@ -1,6 +1,6 @@
 import pathlib
 
-import yaml  # type: ignore[import-untyped]
+import yaml
 
 BASE_SPEC = """
 version: 1.0.0
