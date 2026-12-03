@@ -23,6 +23,7 @@ repository = "https://github.com/kibalabs/genie"
 dev = [
     "kiba-build==0.1.11.dev32",
     "kiba-core[core-api,requester]>=0.5.3.dev103,<0.5.4",
+    "mypy~=2.4.1",
 ]
 
 [build-system]
