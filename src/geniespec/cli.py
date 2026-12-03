@@ -7,7 +7,7 @@ import tempfile
 import time
 import types
 
-import yaml  # type: ignore[import-untyped]
+import yaml
 from core import logging
 
 from geniespec.genie import TARGET_LANGUAGE_CODES
@@ -85,8 +85,8 @@ def watch(specPath: pathlib.Path, target: str, outputDirectoryPath: pathlib.Path
                     logging.error(f'geniespec: failed to build {specPath}, keeping the previous output: {exception}')
             if command and process is None:
                 process = subprocess.Popen(command)  # noqa: S603
-            if process is not None and process.poll() is not None:
-                return process.returncode
+            if process is not None and (returnCode := process.poll()) is not None:
+                return returnCode
             time.sleep(WATCH_INTERVAL_SECONDS)
     finally:
         if process is not None:

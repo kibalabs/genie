@@ -13,7 +13,7 @@ from http import HTTPStatus
 import mypy.api
 import pydantic
 import pytest
-import yaml  # type: ignore[import-untyped]
+import yaml
 from core.api.api_request import KibaApiRequest
 from core.api.middleware.origin_ip_middleware import OriginIpMiddleware
 from core.api.openapi import OpenApiSchemaGenerator
@@ -1030,7 +1030,7 @@ transitions:
     response = client.post('/upload-scan', files={'file': ('scan.dcm', b'scan-content', 'application/dicom')}, data={'pageCount': '3', 'quality': 'high'})
     assert response.json() == {'size': 12}
     uploadedFile = calls['upload_scan_v1']['file']
-    assert (uploadedFile.filename, uploadedFile.contentType, uploadedFile.content) == ('scan.dcm', 'application/dicom', b'scan-content')  # type: ignore[attr-defined]
+    assert (uploadedFile.filename, uploadedFile.contentType, uploadedFile.content) == ('scan.dcm', 'application/dicom', b'scan-content')  # ty: ignore[missing-attribute]
     assert (calls['upload_scan_v1']['pageCount'], calls['upload_scan_v1']['quality']) == (3, 'high')
     with pytest.raises(BadRequestException, match='file: Field required'):
         client.post('/upload-scan', files={'other': ('other.txt', b'other', 'text/plain')}, data={'pageCount': '3'})
@@ -1213,7 +1213,7 @@ class _ExtensionRecorder:
     def update_document(self, document: dict[str, object]) -> None:
         pass
 
-    def update_operation(self, *, route: EndpointInfo, metadata: RouteMetadata, operation: dict[str, object]) -> None:  # type: ignore[explicit-any]  # noqa: ARG002
+    def update_operation(self, *, route: EndpointInfo, metadata: RouteMetadata, operation: dict[str, object]) -> None:  # noqa: ARG002
         self.extensions[str(operation['operationId'])] = metadata.get('extensions')
 
 
@@ -1262,8 +1262,8 @@ transitions:
     extensionRecorder = _ExtensionRecorder()
     schemaGenerator = OpenApiSchemaGenerator(title='Test', version='1', description='', tags=[OpenApiTag(name='Members')], securitySchemes=[], extensions=[extensionRecorder])
     document = schemaGenerator.get_schema(routes=_routes(calls={}, returnValues={}))
-    paths = typing.cast(dict[str, dict[str, dict[str, typing.Any]]], document['paths'])  # type: ignore[explicit-any]
-    schemas = typing.cast(dict[str, dict[str, typing.Any]], typing.cast(dict[str, object], document['components'])['schemas'])  # type: ignore[explicit-any]
+    paths = typing.cast(dict[str, dict[str, dict[str, typing.Any]]], document['paths'])  # noqa: TID251
+    schemas = typing.cast(dict[str, dict[str, typing.Any]], typing.cast(dict[str, object], document['components'])['schemas'])  # noqa: TID251
     getMember = paths['/members/{memberId}']['get']
     assert (getMember['operationId'], getMember['summary'], getMember['description'], getMember['tags']) == ('getMember', 'Get a member', 'Returns one member.', ['Members'])
     assert getMember['parameters'][0]['schema']['description'] == "The member's id."
@@ -1298,7 +1298,7 @@ resources:
         monkeypatch=monkeypatch,
     )
     schemaGenerator = OpenApiSchemaGenerator(title='Test', version='1', description='', tags=[OpenApiTag(name='Members')], securitySchemes=[], extensions=[])
-    paths = typing.cast(dict[str, dict[str, dict[str, typing.Any]]], schemaGenerator.get_schema(routes=_routes(calls={}, returnValues={}))['paths'])  # type: ignore[explicit-any]
+    paths = typing.cast(dict[str, dict[str, dict[str, typing.Any]]], schemaGenerator.get_schema(routes=_routes(calls={}, returnValues={}))['paths'])  # noqa: TID251
     assert {path: (operations['get']['operationId'], operations['get']['summary'], operations['get']['tags']) for path, operations in paths.items()} == {
         '/members/{memberId}': ('getMember', 'Get a member', ['Members']),
         '/members/email-address/{emailAddress}': ('getMemberByEmailAddress', 'Get a member', ['Members']),

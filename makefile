@@ -26,10 +26,10 @@ lint-fix:
 	@ uv run lint-check --fix ./src ./tests
 
 type-check:
-	@ uv run type-check --mypy ./src ./tests
+	@ uv run type-check ./src ./tests
 
 type-check-ci:
-	@ uv run type-check --mypy ./src ./tests --output-file type-check-results.json --output-format annotations
+	@ uv run type-check ./src ./tests --output-file type-check-results.json --output-format annotations
 
 security-check:
 	@ uv run security-check ./src ./tests
@@ -59,7 +59,7 @@ test-typescript-client-ci:
 	@ uv run test-check tests/typescript_client --output-file test-check-results.json --output-format annotations
 
 clean:
-	@ rm -rf ./.mypy_cache ./__pycache__ ./build ./dist
+	@ rm -rf ./__pycache__ ./build ./dist
 
 publish: build
 	@ uv publish
