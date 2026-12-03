@@ -1262,8 +1262,8 @@ transitions:
     extensionRecorder = _ExtensionRecorder()
     schemaGenerator = OpenApiSchemaGenerator(title='Test', version='1', description='', tags=[OpenApiTag(name='Members')], securitySchemes=[], extensions=[extensionRecorder])
     document = schemaGenerator.get_schema(routes=_routes(calls={}, returnValues={}))
-    paths = typing.cast(dict[str, dict[str, dict[str, typing.Any]]], document['paths'])
-    schemas = typing.cast(dict[str, dict[str, typing.Any]], typing.cast(dict[str, object], document['components'])['schemas'])
+    paths = typing.cast(dict[str, dict[str, dict[str, typing.Any]]], document['paths'])  # noqa: TID251
+    schemas = typing.cast(dict[str, dict[str, typing.Any]], typing.cast(dict[str, object], document['components'])['schemas'])  # noqa: TID251
     getMember = paths['/members/{memberId}']['get']
     assert (getMember['operationId'], getMember['summary'], getMember['description'], getMember['tags']) == ('getMember', 'Get a member', 'Returns one member.', ['Members'])
     assert getMember['parameters'][0]['schema']['description'] == "The member's id."
@@ -1298,7 +1298,7 @@ resources:
         monkeypatch=monkeypatch,
     )
     schemaGenerator = OpenApiSchemaGenerator(title='Test', version='1', description='', tags=[OpenApiTag(name='Members')], securitySchemes=[], extensions=[])
-    paths = typing.cast(dict[str, dict[str, dict[str, typing.Any]]], schemaGenerator.get_schema(routes=_routes(calls={}, returnValues={}))['paths'])
+    paths = typing.cast(dict[str, dict[str, dict[str, typing.Any]]], schemaGenerator.get_schema(routes=_routes(calls={}, returnValues={}))['paths'])  # noqa: TID251
     assert {path: (operations['get']['operationId'], operations['get']['summary'], operations['get']['tags']) for path, operations in paths.items()} == {
         '/members/{memberId}': ('getMember', 'Get a member', ['Members']),
         '/members/email-address/{emailAddress}': ('getMemberByEmailAddress', 'Get a member', ['Members']),

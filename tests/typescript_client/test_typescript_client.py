@@ -143,7 +143,7 @@ console.log(JSON.stringify({
 """
 
 
-def _run_typescript(specYaml: str, script: str, directory: pathlib.Path, timezone: str = 'UTC') -> typing.Any:  # noqa: ANN401
+def _run_typescript(specYaml: str, script: str, directory: pathlib.Path, timezone: str = 'UTC') -> typing.Any:  # noqa: TID251
     outputDirectory = directory / 'out'
     build(specPath=write_spec(specYaml=specYaml, directory=directory), target='typescript-client', outputDirectoryPath=outputDirectory)
     (outputDirectory / 'node_modules').symlink_to(TYPESCRIPT_TOOLS_DIRECTORY, target_is_directory=True)
