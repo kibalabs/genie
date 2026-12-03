@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import typing
 
 import pydantic
 from core.exceptions import KibaException
@@ -18,9 +19,11 @@ class RenderableString(BaseModel):
     def __add__(self, other: RenderableString) -> RenderableString:
         return RenderableString(string=self.string + other.string)
 
+    @typing.override
     def __eq__(self, other: object) -> bool:
         return isinstance(other, RenderableString) and self.lowerCaseString == other.lowerCaseString
 
+    @typing.override
     def __hash__(self) -> int:
         return hash(frozenset(self.string))
 

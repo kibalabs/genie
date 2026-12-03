@@ -4,13 +4,13 @@ import importlib
 import inspect
 import json
 import pathlib
+import subprocess
 import sys
 import types
 import typing
 import uuid
 from http import HTTPStatus
 
-import mypy.api
 import pydantic
 import pytest
 import yaml
@@ -2100,7 +2100,8 @@ transitions:
     )
     implementationPath = tmp_path / 'out' / 'implementation.py'
     implementationPath.write_text(INTERNAL_IMPLEMENTATION_TEMPLATE.format(parameterName=parameterName))
-    report, _, exitStatus = mypy.api.run([str(implementationPath), '--cache-dir', str(tmp_path / 'mypy-cache'), '--no-error-summary'])
-    assert (exitStatus == 0) == isValid, report
+    result = subprocess.run([sys.executable, '-m', 'ty', 'check', '--output-format', 'concise', '--python', sys.executable, '--extra-search-path', str(implementationPath.parent), str(implementationPath)], cwd=tmp_path, capture_output=True, text=True, check=False)  # noqa: S603
+    report = result.stdout + result.stderr
+    assert (result.returncode == 0) == isValid, report
     if not isValid:
-        assert 'Signature of "get_member_v1" incompatible with supertype' in report
+        assert 'error[incompatible-method-override] Invalid override of method `get_member_v1`' in report
