@@ -77,7 +77,7 @@ class SyntacticApiValidator:
         try:
             jsonschema.validate(instance=apiYaml, schema=self.schema)
         except jsonschema.exceptions.ValidationError as validationError:
-            raise SyntacticValidationException(message=str(validationError))
+            raise SyntacticValidationException(message=str(validationError)) from validationError
 
 
 def get_language_definition(languageCode: str) -> BaseLanguageDefinition:
