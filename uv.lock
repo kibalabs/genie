@@ -355,6 +355,7 @@ dependencies = [
 dev = [
     { name = "kiba-build" },
     { name = "kiba-core", extra = ["core-api", "requester"] },
+    { name = "pytest" },
     { name = "starlette" },
     { name = "ty" },
 ]
@@ -372,6 +373,7 @@ requires-dist = [
 dev = [
     { name = "kiba-build", specifier = "==0.1.11.dev35" },
     { name = "kiba-core", extras = ["core-api", "requester"], specifier = ">=0.5.3.dev103,<0.5.4" },
+    { name = "pytest", specifier = ">=9.2.0" },
     { name = "starlette", specifier = ">=1.10.0" },
     { name = "ty", specifier = "~=1.0.0" },
 ]
