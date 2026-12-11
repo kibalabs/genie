@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 ### Added
 
 ### Changed
+- [PATCH] Declared `starlette` and `pytest` as dev dependencies (the tests import them but only had them through `kiba-core[core-api]` and `kiba-build`), updated `kiba-build` to 0.2.1.dev1 and `kiba-core` to 0.5.3.dev107, and refreshed the lockfile
+- [PATCH] `SyntacticValidationException` is raised from the jsonschema `ValidationError`, so the original error stays in the traceback
 
 ### Removed
 
