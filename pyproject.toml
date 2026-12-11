@@ -21,7 +21,7 @@ repository = "https://github.com/kibalabs/genie"
 
 [dependency-groups]
 dev = [
-    "kiba-build==0.1.11.dev35",
+    "kiba-build==0.2.1.dev1",
     "kiba-core[core-api,requester]>=0.5.3.dev103,<0.5.4",
     "starlette>=1.10.0",
     "pytest>=9.2.0",

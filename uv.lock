@@ -39,18 +39,6 @@ wheels = [
 ]
 
 [[package]]
-name = "asyncclick"
-version = "8.4.2.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/fd/b2/2c90a32d9b9cf1a4a90ed39cc1177890d146f3f89ae375b061d72110659a/asyncclick-8.4.2.1.tar.gz", hash = "sha256:8f259376ae8d4fcd91961c8ad3e85e9b63c9cf181a122201c7dfed3d7f6024b8", size = 340830, upload-time = "2026-06-30T12:40:33.842Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a7/44/ee9baab53fe4ff487fa47a1c50b174d3b3fb583cf2e22ff5ee33f61be899/asyncclick-8.4.2.1-py3-none-any.whl", hash = "sha256:dbd533769c4e3ce831c05394027ea1cd606c09688e18abab13dbcfbf7dc5a142", size = 121917, upload-time = "2026-06-30T12:40:32.213Z" },
-]
-
-[[package]]
 name = "attrs"
 version = "26.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -371,7 +359,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "kiba-build", specifier = "==0.1.11.dev35" },
+    { name = "kiba-build", specifier = "==0.2.1.dev1" },
     { name = "kiba-core", extras = ["core-api", "requester"], specifier = ">=0.5.3.dev103,<0.5.4" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "starlette", specifier = ">=1.10.0" },
@@ -628,10 +616,9 @@ wheels = [
 
 [[package]]
 name = "kiba-build"
-version = "0.1.11.dev35"
+version = "0.2.1.dev1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "asyncclick" },
     { name = "bandit" },
     { name = "bump-my-version" },
     { name = "click" },
@@ -639,29 +626,29 @@ dependencies = [
     { name = "pytest-asyncio" },
     { name = "pytest-json-report" },
     { name = "ruff" },
-    { name = "simple-chalk" },
     { name = "twine" },
     { name = "ty" },
     { name = "typing-extensions" },
     { name = "wheel" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1d/1d/c0d652bb150a60dbec6aceca0f48f7d96c21ecc37e754823e7c1d2a9dcbb/kiba_build-0.1.11.dev35.tar.gz", hash = "sha256:22c0f4d8c925352f21e3fccdaaa4ce5063b981b8a9015e16890df03b03b06dda", size = 83448, upload-time = "2026-12-07T08:53:44.095Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3c/2a/3be0dcea260289646882b309bb6528413c3aa30b87cef9a44b3333e9cdeb/kiba_build-0.2.1.dev1.tar.gz", hash = "sha256:d86ea28a9b379dd75a033a7ea2cad43f2af81d1988b749014d3e52e15a4750df", size = 83221, upload-time = "2026-12-11T09:30:44.49Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/61/df/4bb82060b64f9c16fc422405e134e5556e99a3d8b4894fde06ba6e4d18fb/kiba_build-0.1.11.dev35-py3-none-any.whl", hash = "sha256:8570534915bafcb8c278ff73cf709d6421cbb0a2aae1ad2ef995f07d9b7ec0df", size = 13500, upload-time = "2026-12-07T08:53:43.265Z" },
+    { url = "https://files.pythonhosted.org/packages/b0/ab/c8b188d62697b2ac960c4e235ef7c8deb6bca364f259295007bf51a54266/kiba_build-0.2.1.dev1-py3-none-any.whl", hash = "sha256:955bd632afad4da08c58763b3ddc64c295c0608b8d4aee8043a6846ea6fa4629", size = 13422, upload-time = "2026-12-11T09:30:43.579Z" },
 ]
 
 [[package]]
 name = "kiba-core"
-version = "0.5.3.dev106"
+version = "0.5.3.dev107"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
     { name = "orjson" },
     { name = "pydantic" },
+    { name = "pydantic-core" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8f/33/fe7ac0d71f49123ee813364d7cc1c5f7ffc22f5f6f6796ae22a489b4fc63/kiba_core-0.5.3.dev106.tar.gz", hash = "sha256:85bb1fc03883543c5f4127c33efcd0109b2af3bf9e1d480da8379b3941998bde", size = 382964, upload-time = "2026-12-07T11:33:08.495Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e1/b8/c5439759af8be76626437912ebcc71848f6cf1680b60da24a5672760ebdb/kiba_core-0.5.3.dev107.tar.gz", hash = "sha256:11fd5284bc452cbcb9eef4d6afc760e1a8d779fe1279a84178bd19cae761386e", size = 384080, upload-time = "2026-12-11T12:36:41.702Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/92/1e/95c9f941f33a508f2ebc7420fc36475d10aea37ed58c9b43e0d2c7fca307/kiba_core-0.5.3.dev106-py3-none-any.whl", hash = "sha256:318ffa23673148fb1325b1d822c44126ce205342f43360397cd82e1da5d2e01e", size = 111736, upload-time = "2026-12-07T11:33:07.46Z" },
+    { url = "https://files.pythonhosted.org/packages/90/b4/7ee9a342e74eb9e08bbea29de51ac8cfae66da3710622813e2061869e70a/kiba_core-0.5.3.dev107-py3-none-any.whl", hash = "sha256:6b2d83358f51a06f2da2210ab9f191200d3d68fcd5ebb51deccf3a7a07bd6961", size = 111793, upload-time = "2026-12-11T12:36:40.204Z" },
 ]
 
 [package.optional-dependencies]
@@ -1418,12 +1405,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/1c/03/e834bcd866f2f8a49
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b7/46/f5af3402b579fd5e11573ce652019a67074317e18c1935cc0b4ba9b35552/secretstorage-3.5.0-py3-none-any.whl", hash = "sha256:0ce65888c0725fcb2c5bc0fdb8e5438eece02c523557ea40ce0703c266248137", size = 15554, upload-time = "2025-11-23T19:02:51.545Z" },
 ]
-
-[[package]]
-name = "simple-chalk"
-version = "0.1.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/31/97/b8114a347aee340570eb92b1a1fe512a038766903af7aa4e28447dc25c80/simple_chalk-0.1.0.tar.gz", hash = "sha256:d80f55993dfa040c1b55d2fbfb925e4fbb5798c2934601aa448ef4a192d84196", size = 13862, upload-time = "2018-11-24T18:34:12.103Z" }
 
 [[package]]
 name = "starlette"
